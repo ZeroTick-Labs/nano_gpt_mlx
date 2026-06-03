@@ -3,7 +3,9 @@ import tiktoken
 
 class Tokenizer:
     def __init__(self):
-        self.vocab_size = self.enc.eot_token
+        self.enc = tiktoken.get_encoding("gpt2")
+        self.eot_id = self.enc.eot_token
+        self.vocab_size = self.enc.n_vocab
     def encode(self, text: str)-> list[int]:
         return self.enc.encode(text, allowed_special="all")
     def decode(self, ids: list[int]) -> str:
